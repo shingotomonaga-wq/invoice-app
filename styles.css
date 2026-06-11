@@ -1,0 +1,47 @@
+* { font-family: "游ゴシック", "Yu Gothic", sans-serif; box-sizing: border-box; }
+
+/* scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* buttons */
+.btn-primary   { background: #c15f3c; color: #fff; border: none; border-radius: 8px; padding: .45rem 1rem; cursor: pointer; font-size: .875rem; transition: opacity .15s; }
+.btn-primary:hover { opacity: .85; }
+.btn-secondary { background: #fff; color: #374151; border: 1px solid #d1d5db; border-radius: 8px; padding: .45rem 1rem; cursor: pointer; font-size: .875rem; transition: background .15s; }
+.btn-secondary:hover { background: #f9fafb; }
+.btn-danger    { background: #ef4444; color: #fff; border: none; border-radius: 8px; padding: .45rem 1rem; cursor: pointer; font-size: .875rem; }
+.btn-danger:hover { opacity: .85; }
+
+/* form */
+.form-label { display: block; font-size: .8rem; font-weight: 600; color: #4b5563; margin-bottom: .25rem; }
+.form-input { width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: .45rem .75rem; font-size: .875rem; outline: none; transition: border-color .15s; background: #fff; }
+.form-input:focus { border-color: #c15f3c; box-shadow: 0 0 0 2px rgba(193,95,60,.1); }
+select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .5rem center; background-size: 1.25rem; padding-right: 2rem; }
+
+/* detail */
+.detail-label { font-size: .72rem; color: #9ca3af; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .2rem; }
+.detail-value { font-size: .9375rem; color: #111827; }
+
+/* badges */
+.badge { display: inline-flex; align-items: center; padding: .15rem .6rem; border-radius: 999px; font-size: .7rem; font-weight: 600; white-space: nowrap; }
+.badge-draft { background: #f3f4f6; color: #6b7280; }
+.badge-sent  { background: #fff7ed; color: #c2410c; }
+.badge-paid  { background: #f0fdf4; color: #15803d; }
+
+/* list card */
+.list-card { border-radius: 8px; border: 1px solid #e5e7eb; background: #fff; padding: .75rem 1rem; margin-bottom: .5rem; cursor: pointer; transition: border-color .15s, box-shadow .15s; border-left-width: 3px; }
+.list-card:hover { border-color: #c15f3c; box-shadow: 0 1px 4px rgba(193,95,60,.12); }
+.list-card.selected { background: #fdf0eb; border-color: #c15f3c; }
+
+/* card left accent */
+.card-accent-draft { border-left-color: #9ca3af; }
+.card-accent-sent  { border-left-color: #f97316; }
+.card-accent-paid  { border-left-color: #22c55e; }
+
+/* top tabs */
+.top-tab { padding: .65rem 1.25rem; font-size: .875rem; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; color: #6b7280; background: none; border-top: none; border-left: none; border-right: none; transition: color .15s, border-color .15s; }
+.top-tab.active { color: #c15f3c; border-bottom-color: #c15f3c; }
+
+/* kanban card */
+.kanban-card { cursor: pointer; }
+.kanban-card:hover { border-color: #c15f3c; box-shadow: 0 1px 4px rgba(193,95,60,.12); }

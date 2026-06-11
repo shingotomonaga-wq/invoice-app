@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>請求書管理</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-gray-900">
+
+<!-- タブバー -->
+<div class="bg-white border-b border-gray-200 px-6 flex items-end" style="height:48px;">
+  <button id="tab-invoices" class="top-tab active">請求書</button>
+  <button id="tab-payments" class="top-tab">入金管理</button>
+</div>
+
+<!-- view: 請求書 (ツーカラム) -->
+<div id="view-invoices" class="flex" style="height:calc(100vh - 48px);">
+
+  <!-- 左ペイン -->
+  <div class="bg-gray-50 border-r border-gray-200 flex flex-col flex-none" style="width:340px;">
+    <div class="p-3 border-b border-gray-200">
+      <div class="flex gap-2">
+        <input id="input-search" type="text" placeholder="番号・件名・取引先で検索"
+          class="form-input flex-1" style="font-size:.8rem; padding:.4rem .65rem;" />
+        <button id="btn-new-invoice" class="btn-primary whitespace-nowrap"
+          style="font-size:.8rem; padding:.4rem .85rem;">＋ 新規</button>
+      </div>
+    </div>
+    <div id="invoice-list" class="flex-1 overflow-y-auto p-3 no-scrollbar"></div>
+  </div>
+
+  <!-- 右ペイン -->
+  <div class="flex-1 overflow-y-auto bg-white">
+    <div id="pane-empty" class="flex flex-col items-center justify-center h-full text-gray-400">
+      <svg class="w-14 h-14 mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      <p class="text-base font-medium">請求書を選択してください</p>
+      <p class="text-sm mt-1 text-gray-300">または「＋ 新規」で作成</p>
+    </div>
+    <div id="pane-detail" class="hidden p-8 max-w-2xl mx-auto"></div>
+    <div id="pane-form" class="hidden p-8 max-w-2xl mx-auto"></div>
+    <div id="pane-customer-form" class="hidden p-8 max-w-2xl mx-auto"></div>
+  </div>
+</div>
+
+<!-- view: 入金管理 (カンバン) -->
+<div id="view-payments" class="hidden flex" style="height:calc(100vh - 48px);">
+
+  <!-- 未請求 -->
+  <div class="flex-1 flex flex-col border-r border-gray-200">
+    <div class="px-4 py-3 border-b border-gray-200 bg-white flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-gray-400 inline-block"></span>
+      <span class="text-sm font-bold text-gray-700">未請求</span>
+      <span id="kanban-count-draft" class="text-xs text-gray-400 ml-1"></span>
+    </div>
+    <div id="kanban-draft" class="flex-1 overflow-y-auto p-3 bg-gray-50 no-scrollbar"></div>
+  </div>
+
+  <!-- 請求済 -->
+  <div class="flex-1 flex flex-col border-r border-gray-200">
+    <div class="px-4 py-3 border-b border-gray-200 bg-white flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-orange-400 inline-block"></span>
+      <span class="text-sm font-bold text-gray-700">請求済</span>
+      <span id="kanban-count-sent" class="text-xs text-gray-400 ml-1"></span>
+    </div>
+    <div id="kanban-sent" class="flex-1 overflow-y-auto p-3 bg-gray-50 no-scrollbar"></div>
+  </div>
+
+  <!-- 入金済 -->
+  <div class="flex-1 flex flex-col">
+    <div class="px-4 py-3 border-b border-gray-200 bg-white flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+      <span class="text-sm font-bold text-gray-700">入金済</span>
+      <span id="kanban-count-paid" class="text-xs text-gray-400 ml-1"></span>
+    </div>
+    <div id="kanban-paid" class="flex-1 overflow-y-auto p-3 bg-gray-50 no-scrollbar"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
